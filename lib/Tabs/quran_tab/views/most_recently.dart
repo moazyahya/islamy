@@ -1,10 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:islamy/common/consts.dart';
+import 'package:islamy/models/suras_model.dart';
 import 'package:islamy/theme/app_colors.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class MostRecently extends StatelessWidget {
+class MostRecently extends StatefulWidget {
   const MostRecently({super.key});
+
+  @override
+  State<MostRecently> createState() => _MostRecentlyState();
+}
+
+class _MostRecentlyState extends State<MostRecently> {
+  List<SurasModel> mostRecent = [];
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    loadMostRecent();
+  }
+
+  @override
+  void didUpdateWidget(covariant MostRecently oldWidget) {
+    // TODO: implement didUpdateWidget
+    super.didUpdateWidget(oldWidget);
+    loadMostRecent();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +50,7 @@ class MostRecently extends StatelessWidget {
 
           child: ListView.builder(
             itemBuilder: (context, index) {
+              SurasModel sura = mostRecent[index];
               return SizedBox(
                 width: 290,
                 height: 150,
@@ -46,7 +69,7 @@ class MostRecently extends StatelessWidget {
                           spacing: 5,
                           children: [
                             Text(
-                              'Al-Anbiya',
+                              sura.enName,
                               style: TextStyle(
                                 color: AppColors.mainColor,
                                 fontSize: 24,
@@ -54,7 +77,7 @@ class MostRecently extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              'الأنبياء',
+                              sura.arName,
                               style: TextStyle(
                                 color: AppColors.mainColor,
                                 fontSize: 24,
@@ -62,7 +85,7 @@ class MostRecently extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              '112 Verses',
+                              '${sura.versesCount} Verses',
                               style: TextStyle(
                                 color: AppColors.mainColor,
                                 fontSize: 14,
@@ -84,11 +107,22 @@ class MostRecently extends StatelessWidget {
                 ),
               );
             },
-            itemCount: 10,
+            itemCount: mostRecent.length,
             scrollDirection: Axis.horizontal,
           ),
         ),
       ],
     );
+  }
+
+  loadMostRecent() async {
+    SharedPreferences pref = await SharedPreferences.getInstance();
+    List<String> data = pref.getStringList(AppConsts.mostRecentKey) ?? [];
+    List<SurasModel> suras = data
+        .map((e) => SurasModel.getSurasList[int.parse(e) - 1])
+        .toList();
+    setState(() {
+      mostRecent = suras.reversed.toList();
+    });
   }
 }

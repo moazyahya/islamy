@@ -10,7 +10,7 @@ class SurasModel {
     required this.versesCount,
   });
 
-  static List<SurasModel> get surasMapper {
+  static List<SurasModel> get getSurasList {
     List<SurasModel> suras = [];
     for (var i = 0; i < _AyaNumber.length; i++) {
       SurasModel temp = SurasModel(

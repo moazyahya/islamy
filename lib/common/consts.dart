@@ -9,7 +9,7 @@ class AppConsts {
   static const String suraImage = 'assets/images/sura_image.png';
   static const String hadeethTabBg = 'assets/images/hadeeth_tab_bg.png';
   static const String hadeethCardBg = 'assets/images/hadeeth_card_bg.png';
-  static const String image1= 'assets/images/1.png';
+  static const String image1 = 'assets/images/1.png';
   static const String image2 = 'assets/images/2.png';
   static const String image3 = 'assets/images/3.png';
   static const String image4 = 'assets/images/4.png';
@@ -18,14 +18,15 @@ class AppConsts {
   static const String sebha = 'assets/images/SebhaBody.png';
   static const String radioTabBg = 'assets/images/radio_tab_bg.png';
   static const String jannaFont = 'Janna LT';
+  static const String mostRecentKey = 'mostRecent';
   static const String radioCardBg = 'assets/images/radio_card_bg.png';
   static const String radioCardBg2 = 'assets/images/radio_card_bg2.png';
   static const String timeTabBg = 'assets/images/time_tab_bg.png';
   static const String morningAzkar = 'assets/images/morning_azkar.png';
-   static const String eveningAzkar = 'assets/images/evening_azkar.png';
-   static const String splashScreenBg = 'assets/images/splash_csreen_bg.png';
-   static const String splashScreenlogos = 'assets/images/splash_csreen_bg2.png';
-   static const String routeLogo = 'assets/images/routegold.png';
-    static const String islamyLogo = 'assets/images/islami_logo.png';
-   static const String suraDetails = 'assets/images/sura_datails.png';
+  static const String eveningAzkar = 'assets/images/evening_azkar.png';
+  static const String splashScreenBg = 'assets/images/splash_csreen_bg.png';
+  static const String splashScreenlogos = 'assets/images/splash_csreen_bg2.png';
+  static const String routeLogo = 'assets/images/routegold.png';
+  static const String islamyLogo = 'assets/images/islami_logo.png';
+  static const String suraDetails = 'assets/images/sura_datails.png';
 }

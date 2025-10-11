@@ -30,12 +30,6 @@ class _HadeethTabState extends State<HadeethTab> {
     });
     loadAhadeeth();
   }
-@override
-  void dispose() {
-    // TODO: implement dispose
-    super.dispose();
-    _controller.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +38,7 @@ class _HadeethTabState extends State<HadeethTab> {
       child: Expanded(
         child: PageView.builder(
           controller: _controller,
-          itemCount:dataList.length,
+          itemCount: dataList.length,
           itemBuilder: (context, index) {
             HadeethModel hadeeth = dataList[index];
             return Padding(
@@ -74,14 +68,22 @@ class _HadeethTabState extends State<HadeethTab> {
                           ),
                         ),
                         SizedBox(height: 10),
-                        Text(
-                          hadeeth.contant,
-                          style: TextStyle(
-                            color: AppColors.mainColor,
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                        Expanded(
+                          child: SingleChildScrollView(
+                            padding: EdgeInsets.symmetric(horizontal: 20),
+                            child: Text(
+                              hadeeth.contant,
+                              style: TextStyle(
+                                color: AppColors.mainColor,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              textDirection: TextDirection.rtl,
+                              textAlign: TextAlign.justify,
+                            ),
                           ),
                         ),
+                        SizedBox(height: 70),
                       ],
                     ),
                   ],

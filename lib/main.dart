@@ -12,17 +12,17 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: AppTheme.apptheme,
       debugShowCheckedModeBanner: false,
       routes: {
-        MainLayer.routeName : (_) => MainLayer(),
-         OnboardingScreen.routeName :(_) => OnboardingScreen(),
-         SplashScreen.routeName : (_) => SplashScreen(),
-       SurasDetails.routeName : (_) => SurasDetails(),
+        MainLayer.routeName: (_) => MainLayer(),
+        OnboardingScreen.routeName: (_) => OnboardingScreen(),
+        SplashScreen.routeName: (_) => SplashScreen(),
+
+        SurasDetails.routeName: (_) => SurasDetails(),
       },
       initialRoute: SplashScreen.routeName,
     );
