@@ -10,24 +10,25 @@ import 'package:islamy/common/consts.dart';
 
 class MainLayer extends StatefulWidget {
   MainLayer({super.key});
- static const String routeName = '/MainLayer' ;
+  static const String routeName = '/MainLayer';
   @override
   State<MainLayer> createState() => _MainLayerState();
 }
 
 class _MainLayerState extends State<MainLayer> {
   int currentIndex = 0;
-
   List<Widget> tabs = [
     QuranTab(),
     HadeethTab(),
-   SebhaTab(),
+    SebhaTab(),
     RadioTab(),
     TimeTab(),
   ];
+  void initState() {}
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold( 
+    return Scaffold(
       resizeToAvoidBottomInset: false,
       body: tabs[currentIndex],
       bottomNavigationBar: BottomNavigationBar(
